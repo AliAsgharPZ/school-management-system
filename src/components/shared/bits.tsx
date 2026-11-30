@@ -13,14 +13,7 @@ export function CountUp({ value }: { value: number }) {
   useEffect(() => {
     const from = ref.current;
     const to = value;
-    const reduceMotion =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      document.documentElement.dataset.a11yMotion === "reduce";
-    if (from === to || reduceMotion) {
-      setShown(to);
-      ref.current = to;
-      return;
-    }
+    if (from === to) { setShown(to); return; }
     const start = performance.now();
     const dur = 700;
     let raf = 0;
@@ -35,12 +28,7 @@ export function CountUp({ value }: { value: number }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [value]);
-  return (
-    <>
-      <span aria-hidden="true">{faNumber(shown)}</span>
-      <span className="sr-only">{faNumber(value)}</span>
-    </>
-  );
+  return <>{faNumber(shown)}</>;
 }
 
 export function PageHeader({
@@ -52,12 +40,11 @@ export function PageHeader({
   grad?: boolean;
 }) {
   return (
-    <header data-bahar-page-heading className="no-print flex flex-wrap items-center justify-between gap-4 mb-6">
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <h1 className="text-[24px] md:text-[30px] font-semibold leading-[1.35] text-ink">
-          {grad ? <span className="b-grad-text">{title}</span> : title}
-        </h1>
-        {desc && <p className="text-sm text-steel max-w-3xl leading-7">{desc}</p>}
+    <header data-bahar-page-heading className="b-rise no-print flex flex-wrap items-end justify-between gap-4 mb-7 md:mb-9">
+      <div className="flex min-w-0 flex-col gap-2">
+        <span className="h-1 w-10 rounded-full bg-blossom/80" aria-hidden="true" />
+        <h1 className="text-[26px] md:text-[34px] font-bold leading-[1.25] tracking-tight text-ink">{grad ? <span className="b-grad-text">{title}</span> : title}</h1>
+        {desc && <p className="t-sm text-steel max-w-2xl leading-7">{desc}</p>}
       </div>
       {action && <div className="flex items-center gap-2 flex-wrap shrink-0">{action}</div>}
     </header>
@@ -82,7 +69,7 @@ export function StatCard({
     warning: "bg-warning text-warning-foreground",
   };
   return (
-    <article data-bahar-kpi data-tone={tone} className="b-card-sm b-rise b-card-hover bahar-stat-card p-4 sm:p-5 flex items-center gap-3 sm:gap-4">
+    <article className="b-card-sm b-rise b-card-hover bahar-stat-card p-4 sm:p-5 flex items-center gap-3 sm:gap-4">
       <span className={`bahar-stat-icon w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${tones[tone]}`}>
         <Icon className="w-5 h-5" />
       </span>
@@ -132,27 +119,26 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <section className="b-card-sm bahar-empty-state px-6 py-10 flex flex-col items-center text-center gap-3" aria-live="polite">
-      <span className="w-12 h-12 rounded-xl bg-spring-tint text-spring flex items-center justify-center">
-        <Icon className="w-6 h-6" aria-hidden="true" />
+    <div className="b-card-sm bahar-empty-state p-10 flex flex-col items-center text-center gap-3">
+      <span className="w-14 h-14 rounded-[1.25rem] bg-spring-tint text-spring flex items-center justify-center">
+        <Icon className="w-7 h-7" />
       </span>
-      <h3 className="font-semibold text-base text-ink">{title}</h3>
-      {desc && <p className="text-sm text-steel max-w-md leading-7">{desc}</p>}
+      <h3 className="font-bold text-[16px] text-ink">{title}</h3>
+      {desc && <p className="t-sm text-steel max-w-sm leading-7">{desc}</p>}
       {action}
-    </section>
+    </div>
   );
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
-  const { t } = useLang();
   return (
-    <div role="alert" className="b-card-sm !border-destructive/30 bg-destructive/5 p-4 flex items-start gap-3 text-destructive">
+    <div className="b-card-sm !border-destructive/30 bg-destructive/5 p-4 flex items-start gap-3 text-destructive">
       <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0 space-y-3">
         <span className="text-[14px] font-medium leading-relaxed block">{message}</span>
         {onRetry && (
           <button type="button" className="b-btn b-btn-ghost min-h-11" onClick={onRetry}>
-            {t("common.retry")}
+            تلاش دوباره
           </button>
         )}
       </div>
