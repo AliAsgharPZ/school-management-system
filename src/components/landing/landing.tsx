@@ -249,8 +249,8 @@ export function Landing({
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="بهار">
             <Image src="/logo.svg" alt={t("site.footer.logoAlt")} width={34} height={34} priority />
-            <span className="flex flex-col leading-none">
-              <span className="text-[22px] font-bold tracking-tight">بهار</span>
+            <span className="flex flex-col leading-none gap-1">
+              <Image src="/logotype.svg" alt="بهار" width={76} height={31} priority className="h-[25px] w-auto object-contain" />
               <span className="text-[12px] text-steel font-medium hidden sm:block">{t("site.brand.tagline")}</span>
             </span>
           </Link>
@@ -515,7 +515,7 @@ export function Landing({
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <Image src="/logo.svg" alt={t("site.footer.logoAlt")} width={28} height={28} />
-              <span className="text-lg font-bold">بهار</span>
+              <Image src="/logotype.svg" alt="بهار" width={64} height={24} className="h-5 w-auto object-contain" />
             </div>
             <p className="t-sm text-steel">
               {t("site.footer.about")}
